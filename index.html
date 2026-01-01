@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>חידון ציר הזמן היהודי</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Heebo', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            padding: 10px;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @media (min-width: 500px) {
+            body {
+                padding: 15px;
+            }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(65, 105, 225, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Start Screen Styles */
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 20px);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .start-screen.hidden {
+            display: none;
+        }
+
+        .start-screen h1 {
+            font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            animation: fadeInDown 1s ease-out;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 400px) {
+            .start-screen h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .start-screen h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        .start-screen .subtitle {
+            font-size: 1rem;
+            color: #a0d2eb;
+            margin-bottom: 50px;
+            font-weight: 300;
+            animation: fadeIn 1.5s ease-out;
+            max-width: 400px;
+        }
+
+        @media (min-width: 400px) {
+            .start-screen .subtitle {
+                font-size: 1.15rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .start-screen .subtitle {
+                font-size: 1.3rem;
+            }
+        }
+
+        .start-btn {
+            padding: 18px 50px;
+            font-family: 'Heebo', Arial, sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: pulse 2s ease-in-out infinite;
+            min-width: 180px;
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 400px) {
+            .start-btn {
+                padding: 20px 60px;
+                font-size: 1.35rem;
+                min-width: 200px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .start-btn {
+                padding: 22px 70px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            animation: fadeInDown 1s ease-out;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 400px) {
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #a0d2eb;
+            margin-bottom: 20px;
+            font-weight: 300;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @media (min-width: 400px) {
+            .subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 25px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 30px;
+            }
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @media (min-width: 400px) {
+            .quiz-card {
+                padding: 24px;
+                border-radius: 22px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .quiz-card {
+                padding: 30px;
+                border-radius: 25px;
+            }
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 6px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (min-width: 400px) {
+            .progress-bar {
+                height: 7px;
+                margin-bottom: 22px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .progress-bar {
+                height: 8px;
+                margin-bottom: 25px;
+            }
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .question-number {
+            font-size: 0.8rem;
+            color: #a0d2eb;
+            margin-bottom: 12px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        @media (min-width: 400px) {
+            .question-number {
+                font-size: 0.85rem;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .question-number {
+                font-size: 0.9rem;
+                margin-bottom: 18px;
+            }
+        }
+
+        .question-text {
+            font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        @media (min-width: 400px) {
+            .question-text {
+                font-size: 1.45rem;
+                margin-bottom: 25px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .question-text {
+                font-size: 1.65rem;
+                margin-bottom: 30px;
+            }
+        }
+
+        .answers-grid {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 400px) {
+            .answers-grid {
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .answers-grid {
+                gap: 14px;
+                margin-bottom: 28px;
+            }
+        }
+
+        .answer-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            padding: 16px 18px;
+            border-radius: 14px;
+            font-family: 'Heebo', Arial, sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: right;
+            position: relative;
+            overflow: hidden;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 400px) {
+            .answer-btn {
+                padding: 18px 20px;
+                font-size: 1.08rem;
+                min-height: 58px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .answer-btn {
+                padding: 20px 24px;
+                font-size: 1.15rem;
+                min-height: 62px;
+                border-radius: 15px;
+            }
+        }
+
+        .answer-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .answer-btn:active {
+            transform: scale(0.98);
+        }
+
+        .answer-btn.selected {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.1) 100%);
+            border-color: #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .navigation {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 400px) {
+            .navigation {
+                gap: 12px;
+                margin-top: 24px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .navigation {
+                gap: 14px;
+                margin-top: 28px;
+            }
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 14px 20px;
+            font-family: 'Heebo', Arial, sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 48px;
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 400px) {
+            .nav-btn {
+                padding: 15px 24px;
+                font-size: 1rem;
+                min-height: 50px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .nav-btn {
+                padding: 16px 28px;
+                font-size: 1.05rem;
+                min-height: 52px;
+            }
+        }
+
+        .btn-prev {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-prev:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-prev:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #4169e1 0%, #1e90ff 100%);
+            color: #ffffff;
+            box-shadow: 0 5px 20px rgba(65, 105, 225, 0.3);
+        }
+
+        .btn-next:active {
+            transform: scale(0.98);
+        }
+
+        .btn-finish {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a1a2e;
+            font-weight: 700;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-finish:active {
+            transform: scale(0.98);
+        }
+
+        /* Results Styles */
+        .results-container {
+            padding: 20px;
+        }
+
+        @media (min-width: 400px) {
+            .results-container {
+                padding: 26px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .results-container {
+                padding: 32px;
+            }
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.4);
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @media (min-width: 400px) {
+            .score-circle {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 28px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .score-circle {
+                width: 170px;
+                height: 170px;
+                margin-bottom: 30px;
+            }
+        }
+
+        .score-number {
+            font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #1a1a2e;
+            line-height: 1;
+        }
+
+        @media (min-width: 400px) {
+            .score-number {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .score-number {
+                font-size: 3.6rem;
+            }
+        }
+
+        .score-total {
+            font-size: 0.95rem;
+            color: #1a1a2e;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        @media (min-width: 400px) {
+            .score-total {
+                font-size: 1.05rem;
+                margin-top: 5px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .score-total {
+                font-size: 1.15rem;
+                margin-top: 6px;
+            }
+        }
+
+        .results-title {
+            font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (min-width: 400px) {
+            .results-title {
+                font-size: 2rem;
+                margin-bottom: 28px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .results-title {
+                font-size: 2.3rem;
+                margin-bottom: 30px;
+            }
+        }
+
+        .results-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        @media (min-width: 400px) {
+            .results-grid {
+                gap: 14px;
+                margin-bottom: 28px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .results-grid {
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 14px;
+            border-right: 4px solid transparent;
+            animation: slideInRight 0.5s ease-out backwards;
+            animation-delay: calc(var(--i) * 0.05s);
+        }
+
+        @media (min-width: 400px) {
+            .result-item {
+                padding: 16px;
+                border-radius: 15px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .result-item {
+                padding: 18px;
+            }
+        }
+
+        .result-item.correct {
+            border-right-color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .result-item.incorrect {
+            border-right-color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+        }
+
+        .result-question {
+            font-family: 'Frank Ruhl Libre', 'Times New Roman', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        @media (min-width: 400px) {
+            .result-question {
+                font-size: 1.1rem;
+                margin-bottom: 11px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .result-question {
+                font-size: 1.18rem;
+                margin-bottom: 12px;
+            }
+        }
+
+        .result-answers {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 400px) {
+            .result-answers {
+                gap: 8px;
+                margin-bottom: 11px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .result-answers {
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+        }
+
+        .answer-label {
+            font-size: 0.88rem;
+            color: #a0d2eb;
+        }
+
+        @media (min-width: 400px) {
+            .answer-label {
+                font-size: 0.93rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .answer-label {
+                font-size: 0.98rem;
+            }
+        }
+
+        .correct-answer {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .wrong-answer {
+            color: #f87171;
+            font-weight: 600;
+        }
+
+        .explanation {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+
+        @media (min-width: 400px) {
+            .explanation {
+                font-size: 0.88rem;
+                padding: 11px;
+                margin-top: 9px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .explanation {
+                font-size: 0.93rem;
+                padding: 12px;
+                margin-top: 10px;
+            }
+        }
+
+        .btn-restart {
+            width: 100%;
+            padding: 15px;
+            font-family: 'Heebo', Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4169e1 0%, #1e90ff 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(65, 105, 225, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 400px) {
+            .btn-restart {
+                padding: 16px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .btn-restart {
+                padding: 17px;
+                font-size: 1.28rem;
+                border-radius: 15px;
+            }
+        }
+
+        .btn-restart:active {
+            transform: scale(0.98);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Disable hover effects on touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            .answer-btn:hover::before,
+            .start-btn:hover,
+            .btn-prev:hover,
+            .btn-next:hover,
+            .btn-finish:hover,
+            .btn-restart:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div class="start-screen" id="startScreen">
+            <h1>חידון ציר הזמן היהודי</h1>
+            <p class="subtitle">בדוק את הידע שלך בהיסטוריה היהודית</p>
+            <button class="start-btn" onclick="startQuiz()">התחל</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="quizContainer">
+            <h1>חידון ציר הזמן היהודי</h1>
+            <div class="subtitle">בדוק את הידע שלך בהיסטוריה היהודית</div>
+            <div id="quizContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: 'אנחנו היום בשנת תשפ"ו, שנת 2025 לספירת הנוצרים. כמה שנים עברו מאז יציאת מצרים?',
+                correctAnswer: "3338",
+                wrongAnswers: ["2735", "1957", "4008"],
+                explanation: 'יציאת מצרים מתוארכת לשנת 1313 לפנה"ס (2448 לבריאת העולם), יחד עם שנת 2025 מדובר על 3338'
+            },
+            {
+                question: "בשנת 1948 לספירת הנוצרים הוקמה מדינת ישראל, איזה אירוע חשוב נוסף קרה בשנת 1948  אבל לבריאת העולם",
+                correctAnswer: "הולדת אברהם אבינו",
+                wrongAnswers: ["הפיכת סדום", "מגדל בבל", "המבול"],
+                explanation: "אברהם אבינו נולד בשנה הזו."
+            },
+            {
+                question: "את מי נח זכה לראות בחייו?",
+                correctAnswer: "אברהם אבינו",
+                wrongAnswers: ["חנוך בן ירד", "שת בן אדם", "אדם הראשון"],
+                explanation: "נח נפטר כ 50 שנה אחרי הולדת אברהם. אדם ושת נפטרו לפני שהוא נולד וחנוך בן ירד עלה השמיימה כ 70 שנה קודם לכן"
+            },
+            {
+                question: "בני כמה היו יעקב ועשו במות אברהם?",
+                correctAnswer: "15",
+                wrongAnswers: ["10", "25", "לא היו אז בעולם"],
+                explanation: "אברהם נפטר בשנת 2123 לבריאת העולם, יעקב ועשו נולדו בשנת 2108, מכאן שהם היו בני 15"
+            },
+            {
+                question: "כמה שנים עברו מלידת אברהם ליציאת מצרים?",
+                correctAnswer: "500",
+                wrongAnswers: ["350", "700", "457"],
+                explanation: "אברהם נולד בשנת 1948 ויציאת מצריים הייתה בשנת 2448 לבריאת העולם - 500 שנה"
+            },
+            {
+                question: "איזה מספר שנים אינו נכון בהקשר של המשכן ובתי המקדש?",
+                correctAnswer: "347",
+                wrongAnswers: ["479", "410", "420"],
+                explanation: "המשכן עמד במשך 479 שנים, בית ראשון - 410 ובית שני - 420 שנה"
+            },
+            {
+                question: "באיזו שנה לבריאת העולם התחילה ספירת הנוצרים?",
+                correctAnswer: "3760",
+                wrongAnswers: ["3500", "4050", "2665"],
+                explanation: 'בשנת 3760 לבריאת העולם. (השנה תשפ"ו - 5785 - פחות 2025 - נותן 3760)'
+            },
+            {
+                question: "מה התרחש קודם?",
+                correctAnswer: "פורים",
+                wrongAnswers: ["חנוכה", "חתימת המשנה", "הקמת בית המקדש השני"],
+                explanation: "נס פורים התרחש לפני הקמת הבית השני, הרבה לפני חתימת המשנה וכ 200 שנה לפני נס חנוכה"
+            },
+            {
+                question: "מה התרחש מאוחר יותר?",
+                correctAnswer: "תחילת האיסלאם",
+                wrongAnswers: ["חתימת התלמוד הירושלמי", "חתימת התלמוד הבבלי", "מרד בר כוכבא"],
+                explanation: "מרד בר כוכבא היה עוד בתקופת התנאים, כ 250 שנה לפני חתימת התלמוד הירושלמי, חתימת התלמוד הבבלי היתה בשנת 500 לספירה ותחילת האיסלאם היה בשנת 622 לספירה"
+            },
+            {
+                question: "מי לא היו בימי הביניים?",
+                correctAnswer: "תנאים",
+                wrongAnswers: ["סבוראים", "גאונים", "ראשונים"],
+                explanation: "התנאים נחשבים מבחינת הזמן לשלהי העת העתיקה. האמוראים נמצאים ממש בתחילת ימי הביניים"
+            },
+            {
+                question: "מי נולד קודם?",
+                correctAnswer: 'רי"ף',
+                wrongAnswers: ['רמב"ם', 'רמב"ן', 'רש"י'],
+                explanation: 'הרי"ף נולד ב 1013 לספירה, רש"י ב 1040, רמב"ם ב 1138 והרמב"ן ב 1194'
+            },
+            {
+                question: "מי לא חי במקביל לרבי יוסף קארו?",
+                correctAnswer: "המגן אברהם",
+                wrongAnswers: ["רבי עובדיה מברטנורא", 'המהר"ל מפראג', 'האר"י'],
+                explanation: "המגן אברהם נולד בשנת 1637, רבי יוסף קארו נפטר בשנת 1575"
+            },
+            {
+                question: "מי נולד קודם?",
+                correctAnswer: "אור החיים הקדוש",
+                wrongAnswers: ['רמח"ל', 'החיד"א', 'חת"ם סופר'],
+                explanation: 'אור החיים הקדוש נולד בשנת 1696 לספירה, הרמח"ל בשנת 1707, החיד"א ב 1724 והחת"ם סופר בשנת 1762'
+            },
+            {
+                question: "מי לא חי במקביל לשלושה האחרים?",
+                correctAnswer: "בעל התניא",
+                wrongAnswers: ["בן איש חי", "החפץ חיים", 'המלב"ים'],
+                explanation: "בעל התניא נפטר בשנת 1812, שלוש שנים לאחר הולדתו של המלב\"ים, הבן איש חי והחפץ נולדו ב 1834 ו 1839 בהתאמה"
+            },
+            {
+                question: "מה קרה 1000 שנה אחרי יציאת מצרים?",
+                correctAnswer: "פסקה הנבואה",
+                wrongAnswers: ["נס פורים", "עליית עזרא", "בניין בית המקדש השני"],
+                explanation: "הנבואה פסקה 1000 שנים אחרי יציאת מצרים בשנת 3448 לבריאת העולם. שאר המאורעות קרו קצת קודם"
+            },
+            {
+                question: "מי הנביא המוקדם מבין הבאים?",
+                correctAnswer: "אליהו",
+                wrongAnswers: ["יחזקאל", "צפניה", "ישעיהו"],
+                explanation: "אליהו היה עוד בתקופת בית ראשון"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let showResults = false;
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        const questionsWithShuffledAnswers = quizData.map(q => {
+            const allAnswers = [q.correctAnswer, ...q.wrongAnswers];
+            const shuffled = shuffleArray(allAnswers);
+            return {
+                ...q,
+                shuffledAnswers: shuffled
+            };
+        });
+
+        function startQuiz() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizContainer').classList.add('active');
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContent');
+            
+            if (showResults) {
+                renderResults(container);
+                return;
+            }
+
+            const question = questionsWithShuffledAnswers[currentQuestion];
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+
+            container.innerHTML = `
+                <div class="quiz-card">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                    <div class="question-number">שאלה ${currentQuestion + 1} מתוך ${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="answers-grid">
+                        ${question.shuffledAnswers.map((answer, index) => `
+                            <button class="answer-btn ${userAnswers[currentQuestion] === answer ? 'selected' : ''}" 
+                                    onclick="selectAnswer(${index})">
+                                ${answer}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="navigation">
+                        <button class="nav-btn btn-prev" onclick="previousQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>
+                            קודם →
+                        </button>
+                        ${currentQuestion === quizData.length - 1 ? 
+                            '<button class="nav-btn btn-finish" onclick="finishQuiz()">סיימתי!</button>' :
+                            '<button class="nav-btn btn-next" onclick="nextQuestion()">← הבא</button>'
+                        }
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAnswer(answerIndex) {
+            const question = questionsWithShuffledAnswers[currentQuestion];
+            userAnswers[currentQuestion] = question.shuffledAnswers[answerIndex];
+            renderQuiz();
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuiz();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                renderQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            showResults = true;
+            renderQuiz();
+        }
+
+        function renderResults(container) {
+            let correctCount = 0;
+            
+            const resultsHTML = questionsWithShuffledAnswers.map((q, i) => {
+                const isCorrect = userAnswers[i] === q.correctAnswer;
+                if (isCorrect) correctCount++;
+                
+                return `
+                    <div class="result-item ${isCorrect ? 'correct' : 'incorrect'}" style="--i: ${i}">
+                        <div class="result-question">${i + 1}. ${q.question}</div>
+                        <div class="result-answers">
+                            ${userAnswers[i] !== null ? `
+                                <span class="answer-label">התשובה שלך: <span class="${isCorrect ? 'correct-answer' : 'wrong-answer'}">${userAnswers[i]}</span></span>
+                            ` : '<span class="answer-label">לא נענתה</span>'}
+                            ${!isCorrect ? `
+                                <span class="answer-label">התשובה הנכונה: <span class="correct-answer">${q.correctAnswer}</span></span>
+                            ` : ''}
+                        </div>
+                        <div class="explanation">${q.explanation}</div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="quiz-card results-container">
+                    <div class="score-circle">
+                        <div class="score-number">${correctCount}</div>
+                        <div class="score-total">מתוך ${quizData.length}</div>
+                    </div>
+                    <div class="results-title">
+                        ${correctCount === quizData.length ? 'מושלם! 🎉' : 
+                          correctCount >= quizData.length * 0.8 ? 'כל הכבוד! 👏' :
+                          correctCount >= quizData.length * 0.6 ? 'יפה מאוד! 📚' : 
+                          'המשך ללמוד! 💪'}
+                    </div>
+                    <div class="results-grid">
+                        ${resultsHTML}
+                    </div>
+                    <button class="btn-restart" onclick="restartQuiz()">התחל מחדש</button>
+                </div>
+            `;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            showResults = false;
+            document.getElementById('startScreen').classList.remove('hidden');
+            document.getElementById('quizContainer').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
